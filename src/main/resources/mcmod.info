@@ -1,0 +1,21 @@
+{
+	"modListVersion": 2,
+	"modList": [{
+		"modid": "${modId}",
+		"name": "${modName}",
+		"description": "Just plain fun!",
+		"version": "${modVersion}",
+		"mcversion": "${minecraftVersion}",
+		"url": "OreSpawn.com",
+		"updateUrl": "",
+		"authorList": ["TheyCallMeDanger"],
+		"credits": "TheyCallMeDanger",
+		"logoFile": "",
+		"screenshots": [],
+		"parent": "",
+		"requiredMods": [],
+		"dependencies": [],
+		"dependants": [],
+		"useDependencyInformation": false
+	}]
+}

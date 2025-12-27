@@ -1,0 +1,38 @@
+package danger.orespawn;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import danger.orespawn.DeadIrukandji;
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
+
+public class ItemIrukandji
+extends Item {
+    public ItemIrukandji(int i) {
+        this.maxStackSize = 64;
+        this.setCreativeTab(CreativeTabs.tabCombat);
+    }
+
+    public ItemStack onItemRightClick(ItemStack par1ItemStack, World par2World, EntityPlayer par3EntityPlayer) {
+        if (!par3EntityPlayer.capabilities.isCreativeMode) {
+            --par1ItemStack.stackSize;
+        }
+        par2World.playSoundAtEntity((Entity)par3EntityPlayer, "random.bow", 3.0f, 1.0f);
+        if (!par2World.isRemote) {
+            par2World.spawnEntityInWorld((Entity)new DeadIrukandji(par2World, (EntityLivingBase)par3EntityPlayer));
+        }
+        return par1ItemStack;
+    }
+
+    @SideOnly(value=Side.CLIENT)
+    public void registerIcons(IIconRegister iconRegister) {
+        this.itemIcon = iconRegister.registerIcon("OreSpawn:" + this.getUnlocalizedName().substring(5));
+    }
+}
+
